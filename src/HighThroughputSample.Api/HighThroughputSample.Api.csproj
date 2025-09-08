@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HighThroughputSample.Application\HighThroughputSample.Application.csproj" />
+    <ProjectReference Include="..\HighThroughputSample.Infrastructure\HighThroughputSample.Infrastructure.csproj" />
+    <ProjectReference Include="..\HighThroughputSample.Shared.Abstractions\HighThroughputSample.Shared.Abstractions.csproj" />
+  </ItemGroup>
+
+</Project>
