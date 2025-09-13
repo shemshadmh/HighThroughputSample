@@ -18,11 +18,13 @@ internal class Program
             .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
             .Build();
 
-        var config = new ConsumerConfig { GroupId = "event-consumer", BootstrapServers = "localhost:9092", AutoOffsetReset = AutoOffsetReset.Earliest };
+        // TODO: validate Kafka connection and throw exception if needed
+
+        var config = new ConsumerConfig { GroupId = "event-consumer", BootstrapServers = configuration["Kafka:BootstrapServers"], AutoOffsetReset = AutoOffsetReset.Earliest };
         using var consumer = new ConsumerBuilder<Ignore, string>(config).Build();
         consumer.Subscribe("page-views");
 
-        // Validate MongoDB connection and throw exception if needed
+        // TODO: Validate MongoDB connection and throw exception if needed
 
         var context = new WriteMongoDbContext(configuration["MongoDB:ConnectionString"], configuration["MongoDB:DatabaseName"]);
         var collection = context.GetCollection<PageView>("PageViews");

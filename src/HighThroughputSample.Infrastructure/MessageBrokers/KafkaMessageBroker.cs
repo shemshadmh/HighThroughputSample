@@ -10,9 +10,9 @@ public class KafkaMessageBroker : IMessageBroker
     private readonly ProducerConfig _config;
     private readonly IProducer<string, string> _producer;
 
-    public KafkaMessageBroker()
+    public KafkaMessageBroker(string bootstrapServers)
     {
-        _config = new ProducerConfig { BootstrapServers = "localhost:9092" }; // Configure via appsettings
+        _config = new ProducerConfig { BootstrapServers = bootstrapServers }; // Configure via appsettings
         _producer = new ProducerBuilder<string, string>(_config).Build();
     }
 
