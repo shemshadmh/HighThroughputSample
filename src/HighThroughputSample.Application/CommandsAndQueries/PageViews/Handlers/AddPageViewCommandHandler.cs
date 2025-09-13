@@ -1,7 +1,6 @@
 ﻿using HighThroughputSample.Application.CommandsAndQueries.PageViews.Commands;
 using HighThroughputSample.Application.Interfaces;
 using HighThroughputSample.Domain.Factories;
-using HighThroughputSample.Domain.Repositories;
 using HighThroughputSample.Shared.Abstractions.Commands;
 
 namespace HighThroughputSample.Application.CommandsAndQueries.PageViews.Handlers;
